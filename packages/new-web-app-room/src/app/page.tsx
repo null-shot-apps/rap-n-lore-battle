@@ -1,84 +1,113 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useState, useEffect } from 'react';
+import Link from 'next/link';
 
-const slogans = [
-  "Turn chats into apps",
-  "Prompt. Ship. Repeat.",
-  "Build anything from a chat",
-  "Ideas → Apps, instantly",
-  "From zero to MVP in minutes",
-  "Your cofounder in the command line",
-  "Draft, iterate, deploy",
-  "Ship faster than you can type",
-  "Design in text, deliver in code",
-  "Dream it. Prompt it. Run it.",
-  "Chat-native app building",
-  "From prompt to product",
-  "One prompt, infinite apps",
-  "Stop scaffolding. Start shipping.",
-  "Prototype at the speed of thought",
-  "Make conversations executable"
-];
-
-export default function Landing() {
-  const [currentIndex, setCurrentIndex] = useState(0);
-  const [isVisible, setIsVisible] = useState(true);
+export default function Home() {
+  const [isLoaded, setIsLoaded] = useState(false);
 
   useEffect(() => {
-    const interval = setInterval(() => {
-      setIsVisible(false);
-      setTimeout(() => {
-        setCurrentIndex((prev) => (prev + 1) % slogans.length);
-        setIsVisible(true);
-      }, 400);
-    }, 2800);
-
-    return () => clearInterval(interval);
+    setIsLoaded(true);
   }, []);
 
   return (
-    <div className="relative h-[100dvh] w-full overflow-hidden bg-black text-white">
-      {/* Enhanced animated aurora background layers */}
-      <div className="absolute inset-0 bg-aurora-layer-1" />
-      <div className="absolute inset-0 bg-aurora-layer-2" />
-      <div className="absolute inset-0 bg-aurora-layer-3" />
-      
-      {/* Floating particles overlay */}
-      <div className="absolute inset-0 bg-particles" />
-      
-      {/* Main content - centered */}
-      <main className="relative z-10 h-full flex flex-col items-center justify-center px-6">
-        <h1 className="text-center text-[clamp(28px,6vw,64px)] font-medium tracking-tight mb-4">
-          Turn Chats into Apps
-        </h1>
-        
-        {/* Rotating slogans */}
-        <div className="mt-4 h-8 md:h-10 overflow-hidden flex items-center justify-center">
-          <span
-            className={`inline-block text-center text-[clamp(18px,3vw,32px)] font-light transition-all duration-[400ms] ease-in-out ${
-              isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-2'
-            }`}
-          >
-            {slogans[currentIndex]}
-          </span>
+    <div className="min-h-screen bg-gradient-to-br from-purple-900 via-black to-pink-900 overflow-hidden relative">
+      {/* Animated Background Elements */}
+      <div className="absolute inset-0 overflow-hidden">
+        <div className="absolute -top-40 -left-40 w-80 h-80 bg-cyan-500 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-pulse"></div>
+        <div className="absolute -bottom-40 -right-40 w-80 h-80 bg-pink-500 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-pulse animation-delay-2000"></div>
+        <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-80 h-80 bg-yellow-500 rounded-full mix-blend-multiply filter blur-xl opacity-10 animate-pulse animation-delay-4000"></div>
+      </div>
+
+      {/* Graffiti-style decorative elements */}
+      <div className="absolute top-10 left-10 text-6xl font-black text-cyan-400 opacity-10 transform -rotate-12 select-none">
+        YO!
+      </div>
+      <div className="absolute bottom-20 right-20 text-4xl font-black text-pink-400 opacity-10 transform rotate-12 select-none">
+        BATTLE
+      </div>
+      <div className="absolute top-1/3 right-10 text-3xl font-black text-yellow-400 opacity-10 transform -rotate-45 select-none">
+        FLOW
+      </div>
+
+      <div className="relative z-10 flex flex-col items-center justify-center min-h-screen px-4 sm:px-6 lg:px-8">
+        {/* Main Title */}
+        <div className={`text-center mb-12 transition-all duration-1000 ${isLoaded ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
+          <h1 className="text-6xl sm:text-7xl lg:text-8xl font-black mb-4 bg-gradient-to-r from-cyan-400 via-pink-400 to-yellow-400 bg-clip-text text-transparent animate-pulse">
+            RAP BATTLE
+          </h1>
+          <div className="text-2xl sm:text-3xl font-bold text-white mb-2 tracking-wider">
+            STORY SHOWDOWN
+          </div>
+          <div className="text-lg text-gray-300 font-medium">
+            Drop bars, tell tales, claim victory
+          </div>
         </div>
-      </main>
-      
-      {/* Start Prompting arrow pointing left - bottom left */}
-      <div className="absolute left-6 md:left-8 bottom-[5%] z-20 flex items-center gap-3 arrow-point-left">
-        <div className="flex items-center gap-2 text-white/80 font-medium text-sm md:text-base">
-          <svg 
-            className="w-5 h-5 md:w-6 md:h-6 animate-bounce-horizontal" 
-            fill="none" 
-            viewBox="0 0 24 24" 
-            stroke="currentColor"
-          >
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
-          </svg>
-          <span>Start prompting</span>
+
+        {/* Battle Mode Buttons */}
+        <div className={`flex flex-col sm:flex-row gap-8 mb-12 transition-all duration-1000 delay-300 ${isLoaded ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
+          <Link href="/multiplayer" className="group">
+            <div className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-cyan-500 to-blue-600 p-1 shadow-2xl transform transition-all duration-300 hover:scale-105 hover:shadow-cyan-500/25">
+              <div className="relative bg-black rounded-xl px-8 py-6 text-center min-w-[280px] group-hover:bg-gray-900 transition-colors duration-300">
+                <div className="text-3xl font-black text-cyan-400 mb-2 group-hover:text-cyan-300">
+                  🎤 MULTIPLAYER
+                </div>
+                <div className="text-lg font-bold text-white mb-1">
+                  BATTLE
+                </div>
+                <div className="text-sm text-gray-400">
+                  Face off with friends
+                </div>
+                <div className="absolute inset-0 bg-gradient-to-r from-cyan-500/10 to-blue-600/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-xl"></div>
+              </div>
+            </div>
+          </Link>
+
+          <Link href="/ai-battle" className="group">
+            <div className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-pink-500 to-purple-600 p-1 shadow-2xl transform transition-all duration-300 hover:scale-105 hover:shadow-pink-500/25">
+              <div className="relative bg-black rounded-xl px-8 py-6 text-center min-w-[280px] group-hover:bg-gray-900 transition-colors duration-300">
+                <div className="text-3xl font-black text-pink-400 mb-2 group-hover:text-pink-300">
+                  🤖 BATTLE THE AI
+                </div>
+                <div className="text-lg font-bold text-white mb-1">
+                  SOLO MODE
+                </div>
+                <div className="text-sm text-gray-400">
+                  Challenge the machine
+                </div>
+                <div className="absolute inset-0 bg-gradient-to-r from-pink-500/10 to-purple-600/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-xl"></div>
+              </div>
+            </div>
+          </Link>
+        </div>
+
+        {/* Features */}
+        <div className={`grid grid-cols-1 sm:grid-cols-3 gap-6 max-w-4xl transition-all duration-1000 delay-500 ${isLoaded ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
+          <div className="text-center p-6 rounded-xl bg-black/30 backdrop-blur-sm border border-gray-700/50">
+            <div className="text-2xl mb-2">🎯</div>
+            <div className="text-white font-bold mb-1">Smart Judging</div>
+            <div className="text-gray-400 text-sm">AI judges creativity, flow, and punchlines</div>
+          </div>
+          <div className="text-center p-6 rounded-xl bg-black/30 backdrop-blur-sm border border-gray-700/50">
+            <div className="text-2xl mb-2">🔥</div>
+            <div className="text-white font-bold mb-1">Hype Commentary</div>
+            <div className="text-gray-400 text-sm">Get pumped with live battle commentary</div>
+          </div>
+          <div className="text-center p-6 rounded-xl bg-black/30 backdrop-blur-sm border border-gray-700/50">
+            <div className="text-2xl mb-2">⚡</div>
+            <div className="text-white font-bold mb-1">Real-time Battles</div>
+            <div className="text-gray-400 text-sm">Instant responses and live scoring</div>
+          </div>
+        </div>
+
+        {/* Footer */}
+        <div className={`mt-16 text-center transition-all duration-1000 delay-700 ${isLoaded ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
+          <div className="text-gray-500 text-sm">
+            Ready to drop some fire? Choose your battle mode above!
+          </div>
         </div>
       </div>
     </div>
   );
 }
+
